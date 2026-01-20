@@ -1,0 +1,153 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: f80b3a88e36e9066b2a2db34c5e5fcdc5a65ecd6
+    name: crowd_logs
+    final: true
+    disabled: false
+    pipeline: jsonflatten
+    description: ""
+    enableOutputExpression: false
+    filter: (dataSource == "crowdstrike" || dataSource == "falcon")
+    clones: []
+    output: default
+  - id: edef9a5b32045224cd1e19aeb0fe8b267dbca073
+    name: okta_logs
+    final: true
+    disabled: false
+    pipeline: jsonflatten
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource == "okta_logs"
+    clones: []
+    output: default
+  - id: 72809ba7ee9c607ae3021e3a97ece02bb056da76
+    name: aws_logs
+    final: true
+    disabled: false
+    pipeline: jsonflatten
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource == "aws_logs"|| dataSource == "aws_cloudtrail"|| dataSource
+      == "aws_guardduty"
+    clones: []
+    output: default
+  - id: flhjjl
+    name: deploymentlogs
+    final: true
+    disabled: false
+    pipeline: passthru
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="jenkins" || dataSource=="appmonitoring" ||
+      _raw.includes("svc_jenkins_github")
+    clones: []
+    output: default
+  - id: iM0WsC
+    name: ai-logging-fromendpoints
+    final: false
+    disabled: false
+    pipeline: passthru
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai-logging"
+    clones:
+      - {}
+    output: default
+  - id: zfLZDx
+    name: ai-businesschats
+    final: false
+    disabled: false
+    pipeline: passthru
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai_chatlogs"
+    clones:
+      - {}
+    output: default
+  - id: zgRcnc
+    name: ai-businesschats-enrichment
+    final: false
+    disabled: false
+    pipeline: ai-enrichment-pipeline
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai_chatlogs"
+    clones:
+      - {}
+    output: default
+  - id: UqiMqB
+    name: ai-businesschats-parsed
+    final: false
+    disabled: false
+    pipeline: ai-businesschats-parsing
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai_chatlogs"
+    clones:
+      - {}
+    output: default
+  - id: 5zlcPJ
+    name: cleanupchats
+    final: false
+    disabled: false
+    pipeline: dropnoemails
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai_chatlogs"
+    clones:
+      - {}
+    output: default
+  - id: OEHmXW
+    name: appsecurity-guarddisabled
+    final: false
+    disabled: false
+    pipeline: passthru
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai_chatlogs"
+    clones:
+      - {}
+    output: default
+  - id: FUw00R
+    name: appsecurity-guardenabled
+    final: false
+    disabled: false
+    pipeline: passthru
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai_chatlogs"
+    clones:
+      - {}
+    output: default
+  - id: IsCb74
+    name: model-metrics-lake
+    final: true
+    disabled: false
+    pipeline: model_metrics_parse
+    description: ""
+    enableOutputExpression: false
+    filter: dataSource=="ai_chatlogs"
+    clones: []
+    output: default
+  - id: xqIwIz
+    name: secopspipeline
+    final: true
+    disabled: false
+    pipeline: secops-pipeline
+    description: ""
+    enableOutputExpression: false
+    filter: __inputId=='http_raw:inputsecops'
+    clones: []
+    output: default
+  - id: default
+    name: default
+    final: true
+    disabled: false
+    pipeline: passthru
+    description: ""
+    enableOutputExpression: false
+    filter: "true"
+    clones: []
+    output: default

@@ -1,0 +1,35 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: publish_metrics
+    filter: sourcetype=="ProcessMetrics"
+    conf:
+      overwrite: false
+      dimensions:
+        - "!_*"
+        - "*"
+      removeMetrics: []
+      removeDimensions: []
+      fields:
+        - metricType: gauge
+          inFieldName: cpuPerc
+          outFieldExpr: cpuPerc
+        - metricType: gauge
+          inFieldName: memPerc
+          outFieldExpr: memPerc
+  - id: drop
+    filter: " __criblMetrics"
+    disabled: true
+    conf: {}
+  - id: eval
+    filter: "true"
+    conf:
+      keep:
+        - "*"
+      add:
+        - disabled: false
+          name: datasource
+          value: namespace? "pos":"webapp"
+    description: "Since the pos system is k8s it has namespace in it "

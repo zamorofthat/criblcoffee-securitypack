@@ -1,0 +1,30 @@
+N87hLU:
+  sampleName: guarddemo_ai
+  created: 1764651794654
+  size: 279515
+  numEvents: 323
+OX2VP8:
+  sampleName: crowd.log
+  created: 1759706538150
+  size: 1879021
+  numEvents: 700
+nHHcFz:
+  sampleName: vpcflow.log.json
+  created: 1755613531618
+  size: 81486
+  numEvents: 259
+dJCC8I:
+  sampleName: az-secops.log
+  created: 1738097860194
+  size: 129855
+  numEvents: 100
+NcT15N:
+  sampleName: aichatbots.log
+  created: 1759705681888
+  size: 360269
+  numEvents: 250
+fOdaCs:
+  sampleName: guarddemo.log
+  created: 1762452974035
+  size: 631341
+  numEvents: 323

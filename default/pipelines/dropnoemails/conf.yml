@@ -1,0 +1,9 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: drop
+    filter: dataSource=="ai_chatlogs" && !_raw.includes("email")
+    conf: {}
+description: ""

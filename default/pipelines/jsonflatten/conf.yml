@@ -1,0 +1,16 @@
+description: JSON extraction pipeline
+functions:
+  - id: serde
+    filter: "true"
+    conf:
+      allowedKeyChars: []
+      allowedValueChars: []
+      cleanFields: false
+      mode: extract
+      remove:
+        - _raw
+      srcField: _raw
+      type: json
+groups: {}
+output: default
+streamtags: []
