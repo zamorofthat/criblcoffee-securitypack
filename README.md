@@ -134,7 +134,7 @@ To contribute to this Pack, or to report any issues or enhancement requests, ple
 
 ## Contact
 
-To contact us please email <azamora@cribl.io>.
+To contact us please contact <aaron>. on community slack
 
 ## License
 
